@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d19">
+<title>Bizora — Trouve ton idée</title>
+<style>
+:root{--bg:#100d19;--panel:#1b1628;--panel2:#241c35;--purple:#a879ff;--purple2:#8050df;--text:#f7f3ff;--muted:#b9afc9;--line:#3a2d50;--green:#9ee6bf}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#211638 0,#100d19 55%);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{position:sticky;top:0;z-index:5;background:#120e1deF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.header-inner{max-width:1050px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800;color:#d4baff;text-decoration:none}.brand span{color:white}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.navbtn{border:0;border-radius:11px;padding:11px 15px;font-weight:700;cursor:pointer;background:var(--purple2);color:white;font-size:14px}
+button:hover,.navbtn:hover{filter:brightness(1.13)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d5bdff;outline-offset:3px}
+.navbtn{background:transparent;border:1px solid var(--line)}.navbtn.active{background:var(--panel2);border-color:var(--purple);color:#e4d4ff}
+main{max-width:1050px;margin:auto;padding:26px 20px 55px}.hero{padding:42px 25px 35px;text-align:center;border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,#25183c,#171222 70%);margin-bottom:25px}
+.eyebrow{color:#c6a9ff;font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:12px auto;max-width:750px}.hero h1 span{color:var(--purple)}.hero p{color:var(--muted);max-width:620px;margin:12px auto 22px}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}.stat{padding:8px 13px;border:1px solid var(--line);border-radius:30px;color:#ded3ee;font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:23px;margin:18px 0}.panel h2{margin-top:0;font-size:25px}.muted{color:var(--muted)}.step-label{font-size:12px;letter-spacing:1.5px;color:#c5a5ff;font-weight:800}
+.progress{height:7px;background:#302640;border-radius:20px;overflow:hidden;margin:12px 0 23px}.progress div{height:100%;background:linear-gradient(90deg,#8050df,#c29cff);width:25%;transition:width .2s}
+.question{margin:18px 0 10px;font-size:21px}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.choice{background:#251e34;border:1px solid #49385f;color:#eee6fa;text-align:left;min-height:54px}.choice.selected{border:2px solid var(--purple);background:#35244e;color:white}
+.controls{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}.secondary{background:#342a45;border:1px solid #59466f}.small{padding:8px 11px;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}.idea{background:linear-gradient(160deg,#211a30,#191423);border:1px solid var(--line);border-radius:17px;padding:18px;display:flex;flex-direction:column;gap:8px}.idea h3{margin:0;color:#e0ceff;font-size:20px}.tag{color:#c5a5ff;font-size:11px;font-weight:800;letter-spacing:1px}.idea p{color:var(--muted);margin:3px 0}.idea .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}.idea .actions button{flex:1}
+input,select{width:100%;padding:13px 14px;border:1px solid #514064;border-radius:11px;background:#171221;color:white;font-size:15px;margin:7px 0 15px}
+.hidden{display:none!important}.detail-list{padding-left:22px}.detail-list li{margin:9px 0;color:#e2d9ed}.notice{border-left:3px solid var(--purple);padding:10px 14px;background:#211a30;border-radius:0 10px 10px 0;color:var(--muted);font-size:13px}
+.empty{text-align:center;padding:25px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.section-head h2{margin:0}
+footer{text-align:center;padding:24px;color:#887e98;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:600px){.header-inner{justify-content:center}.hero{padding:30px 17px}.panel{padding:17px}nav{justify-content:center}main{padding:18px 13px 40px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+<a class="brand" href="#" onclick="go('home');return false">✦ <span>Biz</span>ora</a>
+<nav>
+<button class="navbtn active" data-page="home" onclick="go('home')">Accueil</button>
+<button class="navbtn" data-page="search" onclick="go('search')">Rechercher</button>
+<button class="navbtn" data-page="favorites" onclick="go('favorites')">♥ Favoris <span id="favCount"></span></button>
+<button class="navbtn" data-page="premium" onclick="go('premium')">✦ Premium</button>
+</nav>
+</div></header>
+<main>
+<section id="home">
+<div class="hero">
+<div class="eyebrow">✦ TON PROCHAIN PROJET COMMENCE ICI</div>
+<h1>La bonne idée peut <span>tout changer.</span></h1>
+<p>Découvre des idées de business adaptées à ton budget, tes envies et ton temps. Pas de promesse magique : juste un point de départ concret.</p>
+<button onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Trouver mon idée →</button>
+<div class="stats"><span class="stat">✦ Personnalisé</span><span class="stat">🌱 0 € pour commencer</span><span class="stat">💡 Des idées à explorer</span></div>
+</div>
+<div class="panel" id="quiz">
+<div class="step-label" id="stepLabel">LE GÉNÉRATEUR · QUESTION 01 / 04</div>
+<div class="progress"><div id="progressBar"></div></div>
+<h2 class="question" id="questionTitle">Quel budget as-tu pour commencer ?</h2>
+<p class="muted" id="questionHint">Tu peux commencer petit. Choisis ce qui te correspond.</p>
+<div class="choices" id="choices"></div>
+<div class="controls"><button class="secondary" id="backBtn" onclick="previous()" disabled>← Retour</button><button id="nextBtn" onclick="next()" disabled>Continuer →</button></div>
+</div>
+<section id="resultSection" class="hidden">
+<div class="section-head"><h2>🎯 Tes idées à explorer</h2><button class="secondary small" onclick="restart()">Refaire le questionnaire</button></div>
+<p class="muted">Ouvre une idée pour découvrir les premières étapes. Les résultats sont des pistes, pas des promesses de revenus.</p>
+<div class="grid" id="results"></div>
+</section>
+</section>
+<section id="search" class="hidden">
+<div class="panel"><h2>🔎 Rechercher une idée</h2><p class="muted">Tape un mot-clé : sport, site web, vidéo, jeux...</p><input id="searchInput" type="search" placeholder="Rechercher une idée..." oninput="renderSearch()"><div class="grid" id="searchResults"></div></div>
+</section>
+<section id="favorites" class="hidden">
+<div class="panel"><div class="section-head"><h2>♥ Mes favoris</h2><button class="secondary small" onclick="clearFavorites()">Tout retirer</button></div><p class="muted">Tes idées enregistrées sur cet appareil.</p><div class="grid" id="favoriteResults"></div></div>
+</section>
+
+<section id="premium" class="hidden">
+  <div class="hero">
+    <div class="eyebrow">✦ BIZORA PREMIUM</div>
+    <h1>Passe à la version <span>Premium.</span></h1>
+    <p>Des ressources supplémentaires pour transformer une idée en projet concret.</p>
+    <div class="stats">
+      <span class="stat">📚 Guides approfondis</span>
+      <span class="stat">🧭 Plans détaillés</span>
+      <span class="stat">🧰 Outils pratiques</span>
+    </div>
+  </div>
+  <div class="grid">
+    <article class="idea">
+      <span class="tag">GRATUIT</span>
+      <h3>Découverte</h3>
+      <p>Le nécessaire pour commencer à explorer.</p>
+      <ul class="detail-list">
+        <li>Questionnaire personnalisé</li>
+        <li>3 idées adaptées à tes réponses</li>
+        <li>Premières étapes pour chaque idée</li>
+        <li>Recherche et favoris</li>
+      </ul>
+      <button class="secondary" onclick="go('home')">Utiliser gratuitement</button>
+    </article>
+    <article class="idea" style="border-color:var(--purple);box-shadow:0 0 0 1px #8050df">
+      <span class="tag">✦ VERSION PREMIUM</span>
+      <h3>Bizora Plus</h3>
+      <p>Une boîte à outils plus complète pour développer tes projets.</p>
+      <ul class="detail-list">
+        <li>Bibliothèque élargie d'idées</li>
+        <li>Plans d'action détaillés</li>
+        <li>Listes de vérification pour avancer</li>
+        <li>Modèles de présentation de projet</li>
+        <li>Conseils pour tester une idée sans gros budget</li>
+      </ul>
+      <p class="notice"><b>Accès payant non activé pour le moment.</b> Le paiement devra être configuré avec un prestataire autorisé et un adulte responsable avant toute vente.</p>
+      <button onclick="showPaymentInfo()">Découvrir l'accès Premium</button>
+    </article>
+  </div>
+  <div class="panel">
+    <h2>Pourquoi Premium ?</h2>
+    <p class="muted">Premium doit apporter de vraies ressources supplémentaires. Les fonctionnalités payantes ne seront ouvertes qu'après la mise en place d'un paiement réel et d'un système sécurisé de gestion des accès.</p>
+    <p class="notice">Aucun paiement n'est demandé sur cette version. Ne saisis pas de coordonnées bancaires ici.</p>
+  </div>
+</section>
+
+<section id="detail" class="hidden"><div class="panel"><button class="secondary small" onclick="go(lastPage)">← Retour</button><div id="detailContent"></div></div></section>
+<section id="about" class="hidden"><div class="panel"><h2>À propos de Bizora</h2><p>Bizora aide à découvrir des idées de projets et à préparer les premières étapes.</p><p class="notice">Si tu es mineur, demande l'aide d'un parent ou d'un adulte de confiance avant toute vente, création de compte professionnel ou démarche payante. Ne partage jamais tes coordonnées personnelles publiquement.</p></div></section>
+</main>
+<footer>© 2026 Bizora · Un projet à construire, étape par étape.</footer>
+<script>
+const questions=[
+{title:"Quel budget as-tu pour commencer ?",hint:"Tu peux commencer petit. Choisis ce qui te correspond.",key:"budget",options:[["0","🌱 0 €"],["50","💡 Moins de 50 €"],["200","🚀 50 à 200 €"],["500","🏗️ Plus de 200 €"]]},
+{title:"Quel domaine t'intéresse ?",hint:"Choisis un sujet que tu aimerais explorer.",key:"domain",options:[["technology","💻 Technologie"],["commerce","🛍️ Commerce"],["sport","⚽ Sport"],["ai","🤖 Intelligence artificielle"],["creation","🎨 Création"],["gaming","🎮 Jeux vidéo"],["all","✨ Peu importe"]]},
+{title:"Combien de temps peux-tu y consacrer ?",hint:"Sois réaliste : la régularité compte plus que les longues journées.",key:"time",options:[["little","⏱️ Moins d'une heure"],["some","⌛ 1 à 2 heures"],["more","📅 3 à 4 heures"],["lots","🔥 Plus de 4 heures"]]},
+{title:"Quel est ton niveau actuel ?",hint:"Aucune mauvaise réponse. Tout s'apprend.",key:"level",options:[["beginner","🌱 Débutant"],["intermediate","🧩 Intermédiaire"],["advanced","⚡ Avancé"]]}
+];
+const ideas=[
+{id:1,name:"Créer un site internet",domain:"technology",budget:0,desc:"Imagine des sites simples pour présenter un projet, une association ou une activité.",difficulty:"Débutant",time:"Quelques heures pour apprendre les bases",steps:["Découvre les bases du HTML et du CSS.","Dessine la structure de ton premier site.","Construis une page de présentation.","Teste le site sur ordinateur et téléphone.","Demande des retours et améliore-le."],first:"Créer une page d'accueil avec un titre, une description et un contact fictif."},
+{id:2,name:"Création de vidéos sans visage",domain:"creation",budget:0,desc:"Prépare des vidéos avec du texte, des visuels autorisés et du montage.",difficulty:"Débutant",time:"1 à 2 heures par vidéo au début",steps:["Choisis un thème précis.","Écris un petit script original.","Utilise des visuels que tu as le droit d'utiliser.","Monte une première vidéo courte.","Observe les retours pour progresser."],first:"Écrire trois idées de vidéos sur un sujet que tu connais."},
+{id:3,name:"Un blog spécialisé",domain:"technology",budget:0,desc:"Partage des conseils utiles autour d'un sujet qui te passionne.",difficulty:"Débutant",time:"Quelques heures par semaine",steps:["Choisis un sujet précis.","Trouve un nom facile à retenir.","Prépare cinq sujets d'articles.","Rédige un premier article utile et original.","Relis et améliore la présentation."],first:"Écrire le plan de ton premier article."},
+{id:4,name:"Design de miniatures",domain:"creation",budget:0,desc:"Apprends à créer des visuels et miniatures pour des projets vidéo.",difficulty:"Débutant",time:"Entraînement régulier",steps:["Découvre un outil de design gratuit.","Observe les règles de lisibilité.","Crée trois exemples fictifs.","Présente-les dans un portfolio.","Demande des avis pour progresser."],first:"Créer une miniature fictive pour une vidéo imaginaire."},
+{id:5,name:"Guide numérique",domain:"commerce",budget:0,desc:"Rédige un guide pratique qui aide les gens à apprendre quelque chose.",difficulty:"Débutant",time:"Quelques séances de rédaction",steps:["Choisis un problème précis à résoudre.","Fais un plan de 4 à 6 parties.","Rédige avec tes propres mots.","Ajoute des exemples et vérifie les informations.","Fais relire le guide."],first:"Lister cinq questions auxquelles ton guide répondra."},
+{id:6,name:"Ressources pour joueurs",domain:"gaming",budget:0,desc:"Crée un site de conseils, astuces et ressources autour d'un jeu.",difficulty:"Débutant",time:"1 à 2 heures par semaine",steps:["Choisis un jeu que tu connais.","Liste les questions fréquentes des joueurs.","Rédige des conseils originaux.","Classe les conseils par catégorie.","Mets à jour les informations."],first:"Écrire un guide débutant sur un seul aspect du jeu."},
+{id:7,name:"Projet autour du sport",domain:"sport",budget:0,desc:"Crée des fiches d'entraînement général, de règles ou de culture sportive.",difficulty:"Débutant",time:"Quelques heures par semaine",steps:["Choisis un sport et un public.","Sélectionne un thème précis.","Vérifie les informations avec des sources fiables.","Crée une fiche claire et facile à lire.","Demande l'avis d'un éducateur ou d'un adulte."],first:"Créer une fiche expliquant une règle ou un geste technique."},
+{id:8,name:"Découverte de l'IA",domain:"ai",budget:0,desc:"Apprends à utiliser des outils d'IA pour organiser des idées et créer des prototypes.",difficulty:"Débutant",time:"Petites séances régulières",steps:["Choisis un problème simple à résoudre.","Teste des outils adaptés à ton âge.","Vérifie les réponses : l'IA peut se tromper.","Crée un petit prototype.","Explique clairement ses limites."],first:"Imaginer un petit outil qui répond à une seule question."},
+{id:9,name:"Tutoriels informatiques",domain:"technology",budget:0,desc:"Explique simplement comment réaliser des tâches informatiques courantes.",difficulty:"Débutant",time:"Une séance par tutoriel",steps:["Choisis une question fréquente.","Teste toi-même chaque étape.","Rédige une explication simple.","Ajoute des captures sans données privées.","Fais tester ton tutoriel."],first:"Rédiger un tutoriel de cinq étapes sur une fonction simple."}
+];
+let answers={},step=0,lastPage="home";
+let favorites=JSON.parse(localStorage.getItem("bf_favorites_v2")||"[]");
+function saveFav(){localStorage.setItem("bf_favorites_v2",JSON.stringify(favorites));updateFavCount()}
+function updateFavCount(){document.getElementById("favCount").textContent=favorites.length?`(${favorites.length})`:""}
+function go(page){
+document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(page).classList.remove("hidden");
+document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+if(page==="favorites")renderFavorites();
+if(page==="search")renderSearch();
+if(page==="detail")lastPage=lastPage||"home";
+window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderQuestion(){
+const q=questions[step];document.getElementById("stepLabel").textContent=`LE GÉNÉRATEUR · QUESTION 0${step+1} / 04`;
+document.getElementById("progressBar").style.width=((step+1)*25)+"%";
+document.getElementById("questionTitle").textContent=q.title;document.getElementById("questionHint").textContent=q.hint;
+document.getElementById("choices").innerHTML=q.options.map(([v,t])=>`<button class="choice ${answers[q.key]===v?'selected':''}" onclick="choose('${q.key}','${v}')">${t}</button>`).join("");
+document.getElementById("backBtn").disabled=step===0;
+document.getElementById("nextBtn").disabled=!answers[q.key];
+document.getElementById("nextBtn").textContent=step===3?"Voir mes idées ✨":"Continuer →";
+}
+function choose(k,v){answers[k]=v;renderQuestion()}
+function previous(){if(step>0){step--;renderQuestion()}}
+function next(){if(!answers[questions[step].key])return;if(step<3){step++;renderQuestion()}else makeResults()}
+function makeResults(){
+let list=ideas.filter(i=>(answers.domain==="all"||i.domain===answers.domain));
+if(list.length<3)list=ideas.slice();
+const timeOrder={little:0,some:1,more:2,lots:3};
+list=list.slice().sort((a,b)=>a.budget-b.budget);
+const shown=list.slice(0,3);document.getElementById("results").dataset.ids=shown.map(i=>i.id).join(",");document.getElementById("results").innerHTML=shown.map(ideaCard).join("");
+document.getElementById("resultSection").classList.remove("hidden");
+document.getElementById("resultSection").scrollIntoView({behavior:"smooth"});
+}
+function ideaCard(i){return `<article class="idea"><span class="tag">IDÉE À EXPLORER · ${i.difficulty.toUpperCase()}</span><h3>${i.name}</h3><p>${i.desc}</p><p class="muted">💶 Budget de départ indicatif : 0 €</p><div class="actions"><button onclick="details(${i.id})">Découvrir</button><button class="secondary" onclick="toggleFav(${i.id})">${favorites.includes(i.id)?"♥ Enregistré":"♡ Favori"}</button></div></article>`}
+function details(id){
+const i=ideas.find(x=>x.id===id);if(!i)return;
+lastPage=document.querySelector("#search:not(.hidden)")?"search":document.querySelector("#favorites:not(.hidden)")?"favorites":"home";
+document.getElementById("detailContent").innerHTML=`<span class="tag">FICHE PROJET</span><h2>${i.name}</h2><p>${i.desc}</p><p><b>Difficulté :</b> ${i.difficulty}<br><b>Temps :</b> ${i.time}<br><b>Budget :</b> peut commencer à 0 € avec des outils gratuits</p><h3>Ton plan d'action</h3><ol class="detail-list">${i.steps.map(s=>`<li>${s}</li>`).join("")}</ol><div class="notice"><b>Ton premier petit pas :</b> ${i.first}</div><p style="margin-top:18px"><button onclick="toggleFav(${i.id});details(${i.id})">${favorites.includes(i.id)?"♥ Retirer des favoris":"♡ Ajouter aux favoris"}</button></p><p class="muted">Les idées ne garantissent aucun revenu. Avant une activité commerciale ou une dépense, demande conseil à un parent ou à un adulte de confiance.</p>`;
+go("detail");
+}
+function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];saveFav();renderFavorites();renderSearch();if(document.getElementById("results").dataset.ids)document.getElementById("results").innerHTML=document.getElementById("results").dataset.ids.split(",").filter(Boolean).map(Number).map(x=>ideas.find(i=>i.id===x)).filter(Boolean).map(ideaCard).join("")}
+function renderFavorites(){const arr=ideas.filter(i=>favorites.includes(i.id));document.getElementById("favoriteResults").innerHTML=arr.length?arr.map(ideaCard).join(""):'<div class="empty">Tu n’as pas encore de favoris. Ouvre une idée et clique sur « Favori » pour la garder ici.</div>'}
+function renderSearch(){const q=(document.getElementById("searchInput").value||"").toLowerCase().trim();const arr=ideas.filter(i=>(i.name+" "+i.desc+" "+i.domain).toLowerCase().includes(q));document.getElementById("searchResults").innerHTML=arr.length?arr.map(ideaCard).join(""):'<div class="empty">Aucune idée trouvée. Essaie un autre mot.</div>'}
+function showPaymentInfo(){
+  alert("Bizora Premium arrive bientôt ! Le paiement n'est pas encore activé. Aucun argent ne sera prélevé. L'accès payant devra être configuré avec un adulte responsable et un prestataire de paiement.");
+}
+function clearFavorites(){if(!favorites.length)return;if(confirm("Retirer toutes tes idées favorites ?")){favorites=[];saveFav();renderFavorites()}}
+function restart(){answers={};step=0;document.getElementById("resultSection").classList.add("hidden");renderQuestion();document.getElementById("quiz").scrollIntoView({behavior:"smooth"})}
+updateFavCount();renderQuestion();
+</script>
+</body>
+</html>
